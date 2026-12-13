@@ -65,21 +65,6 @@ function buildReelCard(entry, extraClass) {
   return card;
 }
 
-function renderPinned(pinnedItems) {
-  const section = document.getElementById("pinned-reels-section");
-  const grid = document.getElementById("pinned-reels-grid");
-  if (!section || !grid) return;
-
-  if (!Array.isArray(pinnedItems) || pinnedItems.length === 0) {
-    section.style.display = "none";
-    return;
-  }
-
-  section.style.display = "";
-  grid.innerHTML = "";
-  pinnedItems.forEach((item) => grid.appendChild(buildReelCard(item, "")));
-}
-
 function renderCarousel(items) {
   const track = document.getElementById("reels-carousel-track");
   const dotsWrap = document.getElementById("carousel-dots");
@@ -138,7 +123,6 @@ async function loadReelsFeed() {
     if (res.ok) {
       const payload = await res.json();
       if (payload && Array.isArray(payload.latest)) {
-        renderPinned(payload.pinned || []);
         if (!useBehold) renderCarousel(payload.latest);
         return;
       }
@@ -146,7 +130,6 @@ async function loadReelsFeed() {
   } catch {
     // Fall back to default feed when opened locally without a server.
   }
-  renderPinned(DEFAULT_FEED.pinned);
   if (!useBehold) renderCarousel(DEFAULT_FEED.latest);
 }
 
