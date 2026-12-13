@@ -567,3 +567,53 @@ a {
     flex: 0 0 100%;
   }
 }
+
+.arch-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  margin: 0.35rem 0;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.arch-node {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.arch-node.accent {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.arch-arrow {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.stack-pill {
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.36rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
