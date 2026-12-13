@@ -118,8 +118,11 @@ function renderCarousel(items) {
 
 async function loadReelsFeed() {
   const beholdEl = document.getElementById("behold-feed");
-  const beholdId = beholdEl?.getAttribute("data-behold-id") || "";
-  const useBehold = beholdId && beholdId !== "YOUR_BEHOLD_FEED_ID";
+  const beholdId =
+    beholdEl?.getAttribute("feed-id") ||
+    beholdEl?.getAttribute("data-behold-id") ||
+    "";
+  const useBehold = Boolean(beholdId && beholdId !== "YOUR_BEHOLD_FEED_ID");
 
   const fallbackEl = document.getElementById("fallback-carousel");
   const fallbackControls = document.getElementById("fallback-carousel-controls");
