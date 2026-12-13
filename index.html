@@ -237,30 +237,45 @@
     <section id="social" class="section container">
       <div class="section-head">
         <span class="eyebrow">Content &amp; Community</span>
-        <h2>YouTube, Instagram &amp; Latest Posts</h2>
+        <h2>@aiwithhimanshurobo — Instagram &amp; YouTube</h2>
       </div>
 
       <div class="cards-grid two-col">
         <article class="card social-card">
-          <div class="social-badge yt-badge">YouTube</div>
-          <h3>AI &amp; Tech Channels</h3>
+          <div class="social-badge ig-badge">Instagram</div>
+          <h3>@aiwithhimanshurobo</h3>
+          <p>Daily AI news reels, GenAI tools, and Agentic AI walkthroughs.</p>
           <div class="social-links">
-            <a href="https://www.youtube.com/@aiwithhimanshurobo" target="_blank" rel="noopener" class="social-pill">▶ @aiwithhimanshurobo</a>
-            <a href="https://www.youtube.com/@himanshurobo" target="_blank" rel="noopener" class="social-pill">▶ @himanshurobo</a>
+            <a href="https://www.instagram.com/aiwithhimanshurobo/reels/" target="_blank" rel="noopener" class="social-pill">◉ Watch Reels on Instagram →</a>
           </div>
         </article>
 
         <article class="card social-card">
-          <div class="social-badge ig-badge">Instagram</div>
-          <h3>AI Reels &amp; Updates</h3>
+          <div class="social-badge yt-badge">YouTube</div>
+          <h3>@aiwithhimanshurobo</h3>
+          <p>Deep-dive tutorials, LLM system design, and AI engineering videos.</p>
           <div class="social-links">
-            <a href="https://www.instagram.com/aiwithhimanshurobo/" target="_blank" rel="noopener" class="social-pill">◉ @aiwithhimanshurobo</a>
-            <a href="https://www.instagram.com/himanshurobo/" target="_blank" rel="noopener" class="social-pill">◉ @himanshurobo</a>
+            <a href="https://www.youtube.com/@aiwithhimanshurobo/videos" target="_blank" rel="noopener" class="social-pill">▶ Watch on YouTube →</a>
           </div>
         </article>
       </div>
 
-      <div id="latest-posts" class="cards-grid three-col latest-posts-grid" aria-live="polite"></div>
+      <div class="carousel-wrapper">
+        <div class="carousel-header">
+          <div>
+            <span class="eyebrow">Instagram Reels Carousel</span>
+            <h3>Latest Videos from @aiwithhimanshurobo</h3>
+          </div>
+          <div class="carousel-controls">
+            <button id="carousel-prev" class="carousel-btn" aria-label="Previous video">‹</button>
+            <button id="carousel-next" class="carousel-btn" aria-label="Next video">›</button>
+          </div>
+        </div>
+        <div class="carousel-viewport">
+          <div id="reels-carousel-track" class="carousel-track" aria-live="polite"></div>
+        </div>
+        <div id="carousel-dots" class="carousel-dots"></div>
+      </div>
     </section>
 
     <section id="contact" class="section container">

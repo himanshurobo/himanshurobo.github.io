@@ -1,20 +1,23 @@
 [
   {
+    "platform": "Instagram Reel · @aiwithhimanshurobo",
+    "title": "Daily AI News & Agentic Workflows",
+    "description": "Short-form breakdowns of multi-agent AI, LLMs, and real-world architectures.",
+    "url": "https://www.instagram.com/aiwithhimanshurobo/reels/",
+    "reelUrl": ""
+  },
+  {
+    "platform": "Instagram Reel · @aiwithhimanshurobo",
+    "title": "GenAI Tools & Production Tips",
+    "description": "Practical GenAI engineering patterns, RAG pipelines, and cloud tips.",
+    "url": "https://www.instagram.com/aiwithhimanshurobo/reels/",
+    "reelUrl": ""
+  },
+  {
     "platform": "YouTube · @aiwithhimanshurobo",
-    "title": "Latest AI & Agentic Engineering Videos",
-    "description": "Watch tutorials, LLM architecture breakdowns, and daily AI reels.",
-    "url": "https://www.youtube.com/@aiwithhimanshurobo/videos"
-  },
-  {
-    "platform": "YouTube · @himanshurobo",
-    "title": "Tech, Projects & Robotics Showcase",
-    "description": "Explore computer vision, robotics, and engineering demos.",
-    "url": "https://www.youtube.com/@himanshurobo/videos"
-  },
-  {
-    "platform": "Instagram · @aiwithhimanshurobo",
-    "title": "Latest AI Reels & Quick Insights",
-    "description": "Follow short-form AI news, tools, and GenAI updates on Instagram.",
-    "url": "https://www.instagram.com/aiwithhimanshurobo/"
+    "title": "AI Engineering Deep Dives",
+    "description": "Full-length architecture walkthroughs and AI leadership insights.",
+    "url": "https://www.youtube.com/@aiwithhimanshurobo/videos",
+    "reelUrl": ""
   }
 ]
