@@ -19,71 +19,17 @@ if (toggle && navLinks) {
 
 const DEFAULT_FEED = {
   pinned: [
-    {
-      platform: "Pinned Reel · 7.1K+ views",
-      title: "Crack Production-Level AI Engineer Interviews",
-      description: "Key topics and production patterns to prepare for senior AI Engineer interviews.",
-      url: "https://www.instagram.com/reel/DfeVMLBtB1d/",
-      reelUrl: "https://www.instagram.com/reel/DfeVMLBtB1d/",
-    },
-    {
-      platform: "Pinned Reel · 3.7K+ views",
-      title: "Amazon AI Engineer: Production AI Deep Dive",
-      description: "Beyond coding: what production-level AI knowledge top tech interviews test.",
-      url: "https://www.instagram.com/reel/DfbmH14tlFv/",
-      reelUrl: "https://www.instagram.com/reel/DfbmH14tlFv/",
-    },
-    {
-      platform: "Pinned Reel · 2.8K+ views",
-      title: "Improve RAG Retrieval Accuracy to 90%+",
-      description: "Practical AI Engineer interview prep on boosting RAG retrieval quality.",
-      url: "https://www.instagram.com/reel/De9ZKlyttNZ/",
-      reelUrl: "https://www.instagram.com/reel/De9ZKlyttNZ/",
-    },
+    "https://www.instagram.com/reel/DfeVMLBtB1d/",
+    "https://www.instagram.com/reel/DfbmH14tlFv/",
+    "https://www.instagram.com/reel/De9ZKlyttNZ/",
   ],
   latest: [
-    {
-      platform: "Latest Reel · Dec 11, 2026",
-      title: "Corporate Life: Reality Behind 9-to-5",
-      description: "Reflections on corporate work life and AI.",
-      url: "https://www.instagram.com/reel/Dg1HlvfN9Oe/",
-      reelUrl: "https://www.instagram.com/reel/Dg1HlvfN9Oe/",
-    },
-    {
-      platform: "Latest Reel · Dec 4, 2026",
-      title: "Shift in Interview Preparation",
-      description: "Why fundamentals, project depth, and technical clarity matter more than ever.",
-      url: "https://www.instagram.com/reel/DgmNs7XN-yr/",
-      reelUrl: "https://www.instagram.com/reel/DgmNs7XN-yr/",
-    },
-    {
-      platform: "Latest Reel · Dec 4, 2026",
-      title: "System Design: Must-Watch Video",
-      description: "Why System Design is a career game-changer for Software & AI Engineers.",
-      url: "https://www.instagram.com/reel/DgkL0x_tqII/",
-      reelUrl: "https://www.instagram.com/reel/DgkL0x_tqII/",
-    },
-    {
-      platform: "Latest Reel · Dec 3, 2026",
-      title: "Campus Placement 2026: Interview Tips",
-      description: "Common interview mistakes to avoid when preparing for tech placements.",
-      url: "https://www.instagram.com/reel/DgfrflytefU/",
-      reelUrl: "https://www.instagram.com/reel/DgfrflytefU/",
-    },
-    {
-      platform: "Latest Reel · Nov 21, 2026",
-      title: "Free AI Engineering Learning Roadmap",
-      description: "A structured roadmap to become an AI Engineer without getting lost.",
-      url: "https://www.instagram.com/reel/DgCKqZetDQc/",
-      reelUrl: "https://www.instagram.com/reel/DgCKqZetDQc/",
-    },
-    {
-      platform: "Latest Reel · Nov 19, 2026",
-      title: "AI Skills & Career Readiness",
-      description: "Why keeping AI skills up to date matters as enterprises invest in AI.",
-      url: "https://www.instagram.com/reel/Df7tRDopnHM/",
-      reelUrl: "https://www.instagram.com/reel/Df7tRDopnHM/",
-    },
+    "https://www.instagram.com/reel/Dg1HlvfN9Oe/",
+    "https://www.instagram.com/reel/DgmNs7XN-yr/",
+    "https://www.instagram.com/reel/DgkL0x_tqII/",
+    "https://www.instagram.com/reel/DgfrflytefU/",
+    "https://www.instagram.com/reel/DgCKqZetDQc/",
+    "https://www.instagram.com/reel/Df7tRDopnHM/",
   ],
 };
 
@@ -94,26 +40,28 @@ function toInstagramEmbedUrl(reelUrl) {
   return match ? `https://www.instagram.com/reel/${match[1]}/embed` : null;
 }
 
-function buildReelCard(item, extraClass) {
+function buildReelCard(entry, extraClass) {
+  const reelUrl = typeof entry === "string" ? entry : entry.reelUrl || entry.url;
   const card = document.createElement("article");
   card.className = `card ${extraClass}`.trim();
 
-  const embedSrc = toInstagramEmbedUrl(item.reelUrl);
-  const mediaHtml = embedSrc
-    ? `<iframe class="reel-frame" src="${embedSrc}" loading="lazy" allowfullscreen></iframe>`
-    : "";
+  const embedSrc = toInstagramEmbedUrl(reelUrl);
+  if (embedSrc) {
+    const iframe = document.createElement("iframe");
+    iframe.className = "reel-frame";
+    iframe.src = embedSrc;
+    iframe.loading = "lazy";
+    iframe.allowFullscreen = true;
+    card.appendChild(iframe);
+  }
 
-  card.innerHTML = `
-    <span class="card-tag"></span>
-    <h3></h3>
-    ${mediaHtml}
-    <p></p>
-    <a target="_blank" rel="noopener" class="text-link">Watch Video →</a>
-  `;
-  card.querySelector(".card-tag").textContent = item.platform;
-  card.querySelector("h3").textContent = item.title;
-  card.querySelector("p").textContent = item.description;
-  card.querySelector("a").href = item.reelUrl || item.url;
+  const link = document.createElement("a");
+  link.href = reelUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.className = "text-link";
+  link.textContent = "Open on Instagram →";
+  card.appendChild(link);
   return card;
 }
 
@@ -173,11 +121,6 @@ async function loadReelsFeed() {
     const res = await fetch("data/social-feed.json", { cache: "no-store" });
     if (res.ok) {
       const payload = await res.json();
-      if (Array.isArray(payload)) {
-        renderPinned([]);
-        renderCarousel(payload);
-        return;
-      }
       if (payload && Array.isArray(payload.latest)) {
         renderPinned(payload.pinned || []);
         renderCarousel(payload.latest);
