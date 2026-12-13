@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav container">
       <a href="#" class="brand">
@@ -48,6 +49,7 @@
 
       <div class="hero-actions">
         <a href="mailto:himanshurobo@gmail.com" class="btn btn-primary">Email Me</a>
+        <button id="copy-email-btn" type="button" class="btn btn-secondary">Copy Email</button>
         <a href="https://www.linkedin.com/in/himanshurobo" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
         <a href="https://github.com/himanshurobo" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
       </div>
@@ -103,39 +105,34 @@
 
     <section id="architecture-cases" class="section container">
       <div class="section-head">
-        <span class="eyebrow">System Design</span>
+        <span class="eyebrow">Interactive System Design</span>
         <h2>AI Architecture Case Studies</h2>
       </div>
-      <div class="cards-grid two-col">
-        <article class="card">
-          <div class="card-tag">Case Study 01 · Agentic AI</div>
-          <h3>Enterprise Multi-Agent Orchestration</h3>
-          <div class="arch-diagram" aria-label="Multi-Agent Architecture Flow">
-            <span class="arch-node">Client Intent</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node accent">Orchestrator Agent</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node">Supervisor Agent</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node">Utility Agents &amp; Tools</span>
-          </div>
-          <p>Dynamic workflow orchestration separating planning, supervision, and specialized tool execution—enabling governed, auditable enterprise automation in production.</p>
-        </article>
 
-        <article class="card">
-          <div class="card-tag">Case Study 02 · Patent US-12671663-B2</div>
-          <h3>Multimodal RAG &amp; Conversational Commerce</h3>
-          <div class="arch-diagram" aria-label="Multimodal RAG Architecture Flow">
-            <span class="arch-node">Video / PDF / PPT</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node accent">Azure AI Search</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node">Vector + RAG Engine</span>
-            <span class="arch-arrow">→</span>
-            <span class="arch-node">OpenAI Assistant</span>
-          </div>
-          <p>End-to-end multimodal ingestion and retrieval pipeline delivering accurate, context-aware conversational commerce experiences on Azure.</p>
-        </article>
+      <div class="arch-tabs" role="tablist" aria-label="AI Architecture Case Studies">
+        <button class="arch-tab active" role="tab" aria-selected="true" data-arch="multi-agent">01 · Multi-Agent Orchestration</button>
+        <button class="arch-tab" role="tab" aria-selected="false" data-arch="rag">02 · Multimodal RAG (US Patent)</button>
+        <button class="arch-tab" role="tab" aria-selected="false" data-arch="analytics">03 · AWS Customer Intelligence</button>
+      </div>
+
+      <div id="arch-panel" class="card highlight-card arch-panel">
+        <div class="card-tag" id="arch-tag">Case Study 01 · Agentic AI</div>
+        <h3 id="arch-title">Enterprise Multi-Agent Orchestration</h3>
+        <div id="arch-flow" class="arch-diagram" aria-label="Architecture Flow">
+          <span class="arch-node">Client Intent</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node accent">Orchestrator Agent</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node">Supervisor Agent</span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node">Utility Agents &amp; Tools</span>
+        </div>
+        <p id="arch-desc">Dynamic workflow orchestration separating planning, supervision, and specialized tool execution—enabling governed, auditable enterprise automation in production.</p>
+        <div id="arch-pills" class="stack-pills">
+          <span class="stack-pill">Orchestrator / Supervisor</span>
+          <span class="stack-pill">Azure / OpenAI</span>
+          <span class="stack-pill">Enterprise Governance</span>
+        </div>
       </div>
     </section>
 

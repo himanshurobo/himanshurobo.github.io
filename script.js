@@ -1,5 +1,6 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// Mobile navigation toggle
 const toggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 
@@ -17,12 +18,156 @@ if (toggle && navLinks) {
   });
 }
 
+// Top scroll progress bar
+const progressBar = document.getElementById("scroll-progress");
+window.addEventListener("scroll", () => {
+  if (!progressBar) return;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+  progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+});
+
+// Copy email button with instant feedback
+const copyBtn = document.getElementById("copy-email-btn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("himanshurobo@gmail.com");
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyBtn.textContent = orig;
+      }, 1800);
+    } catch {
+      window.location.href = "mailto:himanshurobo@gmail.com";
+    }
+  });
+}
+
+// Interactive AI Architecture Case Studies switcher
+const ARCH_CASES = {
+  "multi-agent": {
+    tag: "Case Study 01 · Agentic AI",
+    title: "Enterprise Multi-Agent Orchestration",
+    nodes: [
+      { label: "Client Intent" },
+      { label: "Orchestrator Agent", accent: true },
+      { label: "Supervisor Agent" },
+      { label: "Utility Agents & Tools" },
+    ],
+    desc: "Dynamic workflow orchestration separating planning, supervision, and specialized tool execution—enabling governed, auditable enterprise automation in production.",
+    pills: ["Orchestrator / Supervisor", "Azure / OpenAI", "Enterprise Governance"],
+  },
+  rag: {
+    tag: "Case Study 02 · Patent US-12671663-B2",
+    title: "Multimodal RAG & Conversational Commerce",
+    nodes: [
+      { label: "Video / PDF / PPT" },
+      { label: "Azure AI Search", accent: true },
+      { label: "Vector + RAG Engine" },
+      { label: "OpenAI Assistant" },
+    ],
+    desc: "End-to-end multimodal ingestion and retrieval pipeline extracting structured insights across diverse media to power conversational commerce.",
+    pills: ["Azure AI Search", "Multimodal RAG", "OpenAI", "US-12671663-B2"],
+  },
+  analytics: {
+    tag: "Case Study 03 · Cloud Analytics",
+    title: "Customer Intelligence & Churn Platform on AWS",
+    nodes: [
+      { label: "Customer Events" },
+      { label: "Feature & Tiering Engine", accent: true },
+      { label: "Churn & Segmentation ML" },
+      { label: "Loyalty Campaigns" },
+    ],
+    desc: "Enterprise customer analytics platform predicting churn, computing dynamic tiering, and driving targeted retention and loyalty campaigns.",
+    pills: ["AWS", "Churn Prediction", "Dynamic Tiering", "Segmentation"],
+  },
+};
+
+document.querySelectorAll(".arch-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const key = tab.getAttribute("data-arch");
+    const data = ARCH_CASES[key];
+    if (!data) return;
+
+    document.querySelectorAll(".arch-tab").forEach((t) => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+
+    document.getElementById("arch-tag").textContent = data.tag;
+    document.getElementById("arch-title").textContent = data.title;
+    document.getElementById("arch-desc").textContent = data.desc;
+
+    const flowEl = document.getElementById("arch-flow");
+    flowEl.innerHTML = "";
+    data.nodes.forEach((node, idx) => {
+      if (idx > 0) {
+        const arrow = document.createElement("span");
+        arrow.className = "arch-arrow";
+        arrow.textContent = "→";
+        flowEl.appendChild(arrow);
+      }
+      const span = document.createElement("span");
+      span.className = "arch-node" + (node.accent ? " accent" : "");
+      span.textContent = node.label;
+      flowEl.appendChild(span);
+    });
+
+    const pillsEl = document.getElementById("arch-pills");
+    pillsEl.innerHTML = "";
+    data.pills.forEach((pillText) => {
+      const pill = document.createElement("span");
+      pill.className = "stack-pill";
+      pill.textContent = pillText;
+      pillsEl.appendChild(pill);
+    });
+  });
+});
+
+// Scroll-reveal animation for sections and cards
+const revealTargets = document.querySelectorAll(".section, .metric-card");
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  revealTargets.forEach((el) => {
+    el.classList.add("reveal");
+    revealObserver.observe(el);
+  });
+}
+
+// Active nav-link highlight on scroll
+const sections = document.querySelectorAll("section[id]");
+if ("IntersectionObserver" in window && sections.length) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          document.querySelectorAll(".nav-links a").forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  sections.forEach((sec) => navObserver.observe(sec));
+}
+
+// Fallback Reels carousel (used only if Behold Feed ID is unset)
 const DEFAULT_FEED = {
-  pinned: [
-    "https://www.instagram.com/reel/DfeVMLBtB1d/",
-    "https://www.instagram.com/reel/DfbmH14tlFv/",
-    "https://www.instagram.com/reel/De9ZKlyttNZ/",
-  ],
   latest: [
     "https://www.instagram.com/reel/Dg1HlvfN9Oe/",
     "https://www.instagram.com/reel/DgmNs7XN-yr/",
@@ -114,23 +259,23 @@ async function loadReelsFeed() {
   if (useBehold) {
     if (fallbackEl) fallbackEl.style.display = "none";
     if (fallbackControls) fallbackControls.style.display = "none";
-  } else if (beholdEl) {
-    beholdEl.style.display = "none";
+    return;
   }
+  if (beholdEl) beholdEl.style.display = "none";
 
   try {
     const res = await fetch("data/social-feed.json", { cache: "no-store" });
     if (res.ok) {
       const payload = await res.json();
       if (payload && Array.isArray(payload.latest)) {
-        if (!useBehold) renderCarousel(payload.latest);
+        renderCarousel(payload.latest);
         return;
       }
     }
   } catch {
     // Fall back to default feed when opened locally without a server.
   }
-  if (!useBehold) renderCarousel(DEFAULT_FEED.latest);
+  renderCarousel(DEFAULT_FEED.latest);
 }
 
 loadReelsFeed();
