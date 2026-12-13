@@ -133,18 +133,28 @@ a {
   padding: 5.5rem 0 3.5rem;
 }
 
-.hero h1 {
-  font-size: clamp(2.2rem, 4.8vw, 3.5rem);
-  line-height: 1.14;
-  font-weight: 700;
-  margin: 0 0 0.45rem;
+.hero-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(0, 171, 240, 0.35);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
 }
 
-.hero-role {
-  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+.hero h1 {
+  font-size: clamp(2.2rem, 4.8vw, 3.55rem);
+  line-height: 1.14;
   font-weight: 700;
-  color: var(--accent);
+  max-width: 820px;
   margin: 0 0 1.2rem;
+}
+
+.hero-accent {
+  color: var(--accent);
 }
 
 .hero-subtitle {
