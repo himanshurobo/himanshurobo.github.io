@@ -273,18 +273,26 @@
       <div class="carousel-wrapper">
         <div class="carousel-header">
           <div>
-            <span class="eyebrow">Latest Reels Carousel</span>
+            <span class="eyebrow">Latest Reels · Auto-Synced</span>
             <h3>Latest Videos from @aiwithhimanshurobo</h3>
           </div>
-          <div class="carousel-controls">
+          <div id="fallback-carousel-controls" class="carousel-controls">
             <button id="carousel-prev" class="carousel-btn" aria-label="Previous video">‹</button>
             <button id="carousel-next" class="carousel-btn" aria-label="Next video">›</button>
           </div>
         </div>
-        <div class="carousel-viewport">
-          <div id="reels-carousel-track" class="carousel-track" aria-live="polite"></div>
+
+        <!-- Option 2 (Behold.so auto-sync): replace YOUR_BEHOLD_FEED_ID with your Behold Feed ID -->
+        <div id="behold-feed" data-behold-id="YOUR_BEHOLD_FEED_ID"></div>
+        <script type="module" src="https://w.behold.so/widget.js"></script>
+
+        <!-- Fallback carousel shown until YOUR_BEHOLD_FEED_ID is configured -->
+        <div id="fallback-carousel">
+          <div class="carousel-viewport">
+            <div id="reels-carousel-track" class="carousel-track" aria-live="polite"></div>
+          </div>
+          <div id="carousel-dots" class="carousel-dots"></div>
         </div>
-        <div id="carousel-dots" class="carousel-dots"></div>
       </div>
     </section>
 

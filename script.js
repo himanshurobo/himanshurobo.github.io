@@ -117,13 +117,26 @@ function renderCarousel(items) {
 }
 
 async function loadReelsFeed() {
+  const beholdEl = document.getElementById("behold-feed");
+  const beholdId = beholdEl?.getAttribute("data-behold-id") || "";
+  const useBehold = beholdId && beholdId !== "YOUR_BEHOLD_FEED_ID";
+
+  const fallbackEl = document.getElementById("fallback-carousel");
+  const fallbackControls = document.getElementById("fallback-carousel-controls");
+  if (useBehold) {
+    if (fallbackEl) fallbackEl.style.display = "none";
+    if (fallbackControls) fallbackControls.style.display = "none";
+  } else if (beholdEl) {
+    beholdEl.style.display = "none";
+  }
+
   try {
     const res = await fetch("data/social-feed.json", { cache: "no-store" });
     if (res.ok) {
       const payload = await res.json();
       if (payload && Array.isArray(payload.latest)) {
         renderPinned(payload.pinned || []);
-        renderCarousel(payload.latest);
+        if (!useBehold) renderCarousel(payload.latest);
         return;
       }
     }
@@ -131,7 +144,7 @@ async function loadReelsFeed() {
     // Fall back to default feed when opened locally without a server.
   }
   renderPinned(DEFAULT_FEED.pinned);
-  renderCarousel(DEFAULT_FEED.latest);
+  if (!useBehold) renderCarousel(DEFAULT_FEED.latest);
 }
 
 loadReelsFeed();
